@@ -54,7 +54,8 @@ window.addEventListener('pageshow', function () { window.scrollTo(0, 0); }, { on
   let fadeFrame = 0;
 
   function updateButton() {
-    const silent = muted || audio.paused;
+    /* The icon reflects the visitor's music setting, not the browser's autoplay pause. */
+    const silent = muted;
     toggle.classList.toggle('is-muted', silent);
     toggle.setAttribute('aria-pressed', String(!silent));
     toggle.setAttribute('aria-label', silent ? 'Play Christmas music' : 'Mute Christmas music');
