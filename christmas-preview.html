@@ -56,10 +56,11 @@ window.addEventListener('pageshow', function () { window.scrollTo(0, 0); }, { on
   let fadeFrame = 0;
 
   function updateButton() {
-    toggle.classList.toggle('is-muted', muted);
-    toggle.setAttribute('aria-pressed', String(!muted));
-    toggle.setAttribute('aria-label', muted ? 'Play Christmas music' : 'Mute Christmas music');
-    toggle.title = muted ? 'Play Christmas music' : 'Mute Christmas music';
+    const silent = muted || audio.paused;
+    toggle.classList.toggle('is-muted', silent);
+    toggle.setAttribute('aria-pressed', String(!silent));
+    toggle.setAttribute('aria-label', silent ? 'Play Christmas music' : 'Mute Christmas music');
+    toggle.title = silent ? 'Play Christmas music' : 'Mute Christmas music';
   }
 
   function fadeIn() {
@@ -95,20 +96,22 @@ window.addEventListener('pageshow', function () { window.scrollTo(0, 0); }, { on
     }
   }
 
-  function firstInteraction() {
+  function firstInteraction(event) {
+    if (event && event.target && event.target.closest && event.target.closest('#musicToggle')) return;
     if (!muted && !started && !document.hidden) startMusic();
   }
 
   toggle.addEventListener('click', function () {
-    muted = !muted;
-    if (muted) {
+    if (muted || audio.paused) {
+      muted = false;
+      shouldResume = true;
+      startMusic();
+    } else {
+      muted = true;
       cancelAnimationFrame(fadeFrame);
       audio.pause();
       audio.volume = 0;
       shouldResume = false;
-    } else {
-      shouldResume = true;
-      startMusic();
     }
     updateButton();
   });
@@ -136,6 +139,8 @@ window.addEventListener('pageshow', function () { window.scrollTo(0, 0); }, { on
   });
 
   audio.loop = false;
+  audio.addEventListener('play', updateButton);
+  audio.addEventListener('pause', updateButton);
   updateButton();
   startMusic();
 
