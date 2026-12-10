@@ -50,3 +50,10 @@
 .holiday-snow{position:absolute;bottom:8px;left:0;right:0;color:#d8c58e88;font-size:12px;letter-spacing:8px}
 @media(max-width:480px){.holiday-greeting{padding:16px}.holiday-greeting-card{width:min(390px,94vw);min-height:390px;padding:38px 18px 30px;border-radius:22px}.holiday-brand{margin-bottom:22px}.holiday-greeting-card h2{font-size:51px}.holiday-newyear{font-size:25px}.holiday-year{font-size:52px}}
 @media(prefers-reduced-motion:reduce){.holiday-greeting{transition:none}}
+
+/* Snowfall during the three-second holiday greeting */
+.holiday-flakes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.holiday-flakes span{position:absolute;top:-12%;left:var(--x);font-size:var(--s);color:#fffdf2;text-shadow:0 0 9px #fff;opacity:0;animation:holidaySnowFall 3.15s linear var(--delay) both}
+.holiday-flakes span:nth-child(1){--x:4%;--s:17px;--delay:0s}.holiday-flakes span:nth-child(2){--x:11%;--s:12px;--delay:.15s}.holiday-flakes span:nth-child(3){--x:18%;--s:20px;--delay:.05s}.holiday-flakes span:nth-child(4){--x:27%;--s:13px;--delay:.3s}.holiday-flakes span:nth-child(5){--x:35%;--s:18px;--delay:.1s}.holiday-flakes span:nth-child(6){--x:43%;--s:12px;--delay:.4s}.holiday-flakes span:nth-child(7){--x:51%;--s:19px;--delay:.2s}.holiday-flakes span:nth-child(8){--x:59%;--s:13px;--delay:.05s}.holiday-flakes span:nth-child(9){--x:67%;--s:18px;--delay:.35s}.holiday-flakes span:nth-child(10){--x:74%;--s:12px;--delay:.18s}.holiday-flakes span:nth-child(11){--x:81%;--s:20px;--delay:.42s}.holiday-flakes span:nth-child(12){--x:88%;--s:13px;--delay:.1s}.holiday-flakes span:nth-child(13){--x:94%;--s:17px;--delay:.28s}.holiday-flakes span:nth-child(14){--x:23%;--s:11px;--delay:.5s}.holiday-flakes span:nth-child(15){--x:63%;--s:14px;--delay:.55s}.holiday-flakes span:nth-child(16){--x:39%;--s:15px;--delay:.6s}
+@keyframes holidaySnowFall{0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}12%{opacity:.9}85%{opacity:.8}100%{transform:translate3d(24px,115vh,0) rotate(240deg);opacity:0}}
+.holiday-greeting-card{z-index:2}
